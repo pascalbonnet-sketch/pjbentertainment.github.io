@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entertainment Consultant | Anime & Manga</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #2a2a2a;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2a2a2a;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #c41e3a;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+            padding: 8rem 10% 4rem;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 3rem auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 2;
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-card {
+            padding: 2.5rem 2rem;
+            border: 1px solid #e0e0e0;
+            background: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            font-weight: 300;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            background: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #c41e3a;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            background: #2a2a2a;
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #c41e3a;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .page {
+                padding: 7rem 5% 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About</a></li>
+            <li><a href="#" onclick="showPage('services')">Services</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="page active">
+        <h1>間</h1>
+        <div class="subtitle">Entertainment Consultant</div>
+        <div class="hero-image">ANIME • MANGA • CULTURE</div>
+        <div class="about-content" style="text-align: center; margin-top: 3rem;">
+            <p>Bridging Japanese entertainment with international markets through strategic consulting and cultural expertise.</p>
+        </div>
+    </div>
+
+    <div id="about" class="page">
+        <h1>Philosophy</h1>
+        <div class="subtitle">Understanding Through Simplicity</div>
+        <div class="image-placeholder">Cultural Bridge</div>
+        <div class="about-content">
+            <p>With deep expertise in anime and manga industries, I provide strategic consulting services for international clients seeking authentic engagement with Japanese entertainment culture.</p>
+            <br>
+            <p>My approach emphasizes the Japanese concept of "ma" (間) — the meaningful space between things. In consulting, this translates to understanding not just content, but context, timing, and cultural nuance.</p>
+            <br>
+            <p>Serving clients across North America, Europe, and Asia, I specialize in licensing, localization strategy, and market entry for anime and manga properties.</p>
+        </div>
+    </div>
+
+    <div id="services" class="page">
+        <h1>Services</h1>
+        <div class="subtitle">Strategic Solutions</div>
+        <div class="image-placeholder">Expertise Areas</div>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Licensing Strategy</h3>
+                <p>Navigate the complexities of anime and manga licensing with strategic guidance on rights acquisition, territory management, and partnership development.</p>
+            </div>
+            <div class="service-card">
+                <h3>Localization Consulting</h3>
+                <p>Ensure authentic cultural translation while maintaining commercial appeal. From script adaptation to marketing messaging that resonates.</p>
+            </div>
+            <div class="service-card">
+                <h3>Market Analysis</h3>
+                <p>Deep market insights for anime and manga properties across international markets, identifying opportunities and mitigating risks.</p>
+            </div>
+            <div class="service-card">
+                <h3>Partnership Facilitation</h3>
+                <p>Connect international brands with Japanese studios, publishers, and rights holders through established relationships and cultural fluency.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <h1>Connect</h1>
+        <div class="subtitle">Begin the Conversation</div>
+        <div class="image-placeholder">Let's Work Together</div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company">
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message. I will respond shortly.');
+            e.target.reset();
+        }
+
+        // Smooth page transitions
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('home').classList.add('active');
+        });
+    </script>
+</body>
+</html>
